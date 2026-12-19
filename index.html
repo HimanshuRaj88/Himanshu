@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himanshu Raj — Photography Portfolio</title>
+  <meta name="description" content="Interactive 3D photography portfolio of Himanshu Raj — Travel & Event photography." />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Three.js darkroom depth canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle film grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Minimal top navigation -->
+  <header class="site-header">
+    <a href="#top" class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Himanshu Raj</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#travel">Travel</a>
+      <a href="#events">Events</a>
+      <a href="#instagram">Instagram</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- PART 1: Hero — Title, Welcome Box, Portrait with Flanking Text -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-inner">
+        <p class="eyebrow hero-anim">Visual Storyteller · India</p>
+        <h1 class="hero-title hero-anim">
+          <span>Himanshu Raj</span>
+          <span class="hero-subtitle">Photographer</span>
+        </h1>
+
+        <div class="welcome-box hero-anim">
+          <p class="welcome-lead">Welcome to my visual archive.</p>
+          <p class="welcome-copy">
+            Chasing quiet light across high mountain passes, timeless architecture,
+            and the fleeting emotion of human celebrations — every frame crafted to linger.
+          </p>
+        </div>
+
+        <div class="hero-stage">
+          <p class="flank-text flank-left hero-anim">
+            Some<br />
+            <em>incredible</em>
+          </p>
+
+          <figure class="portrait-card hero-anim" id="portrait-card" tabindex="0">
+            <div class="portrait-sheen" aria-hidden="true"></div>
+            <img
+              id="hero-portrait"
+              src="assets/profile.jpeg"
+              alt="Portrait of photographer Himanshu Raj holding a camera"
+              loading="eager"
+            />
+            <figcaption class="portrait-meta">
+              <span></span>
+              <span></span>
+              <span></span>
+            </figcaption>
+          </figure>
+
+          <p class="flank-text flank-right hero-anim">
+            stories<br />
+            <em>in light.</em>
+          </p>
+        </div>
+
+        <a href="#travel" class="scroll-cue hero-anim" aria-label="Scroll to Travel Photos">
+          <span>Explore Archive</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- PART 2: Travel Photos — 3D Rotating Gallery -->
+    <section id="travel" class="gallery-section" aria-labelledby="travel-heading">
+      <div class="section-head">
+        <p class="eyebrow">02 / Selected Series</p>
+        <h2 id="travel-heading" class="section-title">Travel Photos</h2>
+        <p class="section-counter" id="travel-counter">01 / 08</p>
+      </div>
+
+      <div class="carousel-wrapper">
+        <div class="arc-hint" aria-hidden="true">
+          <svg viewBox="0 0 320 44" fill="none">
+            <path d="M26 36 C 95 4, 225 4, 294 36" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+            <path d="M286 30 L295 36.5 L285 39" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M34 30 L25 36.5 L35 39" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="stage-3d" id="travel-stage" role="region" aria-roledescription="carousel" aria-label="Travel photography 3D gallery"></div>
+
+        <button class="nav-arrow nav-prev" data-carousel="travel" data-dir="-1" aria-label="Previous travel photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="nav-arrow nav-next" data-carousel="travel" data-dir="1" aria-label="Next travel photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="slide-caption" id="travel-caption">
+        <h3 class="caption-place" id="travel-title">Assi Ghat, Varanasi</h3>
+        <p class="caption-desc" id="travel-desc">Temple spires glowing softly against a pastel dusk sky.</p>
+        <div class="caption-actions">
+          <span class="caption-meta" id="travel-meta">Travel Series · 01</span>
+          <button class="text-btn" data-open="travel" type="button">View full frame ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 3: Events Photos — 3D Rotating Gallery -->
+    <section id="events" class="gallery-section" aria-labelledby="events-heading">
+      <div class="section-head">
+        <p class="eyebrow">03 / Live &amp; Celebrations</p>
+        <h2 id="events-heading" class="section-title">Events Photos</h2>
+        <p class="section-counter" id="events-counter">01 / 06</p>
+      </div>
+
+      <div class="carousel-wrapper">
+        <div class="arc-hint" aria-hidden="true">
+          <svg viewBox="0 0 320 44" fill="none">
+            <path d="M26 36 C 95 4, 225 4, 294 36" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+            <path d="M34 30 L25 36.5 L35 39" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="stage-3d" id="events-stage" role="region" aria-roledescription="carousel" aria-label="Events photography 3D gallery"></div>
+
+        <button class="nav-arrow nav-prev" data-carousel="events" data-dir="-1" aria-label="Previous event photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="nav-arrow nav-next" data-carousel="events" data-dir="1" aria-label="Next event photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="slide-caption" id="events-caption">
+        <h3 class="caption-place" id="events-title">Royal Courtyard Wedding</h3>
+        <p class="caption-desc" id="events-desc">Candid laughter framed beneath cascading fairy lights.</p>
+        <div class="caption-actions">
+          <span class="caption-meta" id="events-meta">85mm · f/1.4 · 2026</span>
+          <button class="text-btn" data-open="events" type="button">View full frame ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 4: My Insta ID -->
+    <section id="instagram" class="insta-section" aria-labelledby="insta-heading">
+      <p class="eyebrow">04 / Daily Frames</p>
+      <h2 id="insta-heading" class="section-title">My Insta ID</h2>
+
+      <div class="insta-card" id="insta-card">
+        <div class="insta-header">
+          <div class="insta-avatar">
+            <img id="insta-avatar-img" src="assets/portrait.jpg" alt="Himanshu Raj Instagram avatar" />
+          </div>
+          <div class="insta-identity">
+            <span class="insta-handle" id="insta-handle">@_moment_maker_0_</span>
+            <span class="insta-bio">Moment maker · LNCT "28" · Capture moment</span>
+          </div>
+          <button class="copy-btn" id="copy-insta" type="button" aria-label="Copy Instagram handle">
+            Copy ID
+          </button>
+        </div>
+
+        <div class="insta-showcase">
+          <img id="insta-profile-img" src="assets/insta-profile.jpg" alt="Instagram profile mockup for @_moment_maker_0_" />
+        </div>
+
+        <a
+          id="insta-link"
+          class="insta-cta"
+          href="https://instagram.com/_moment_maker_0_"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Open Instagram Profile</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- PART 5: Contact Details -->
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+      <div class="contact-inner">
+        <div class="contact-info">
+          <p class="eyebrow">05 / Let's Create Together</p>
+          <h2 id="contact-heading" class="section-title">Contact Details</h2>
+          <p class="contact-lead">
+            Available for travel assignments, concerts, and editorial stories.
+          </p>
+
+          <dl class="contact-list">
+            <div>
+              <dt>Email</dt>
+              <dd><a id="contact-email" href="mailto:hello@himanshuraj.in">hello@himanshuraj.in</a></dd>
+            </div>
+            <div>
+              <dt>Phone / WhatsApp</dt>
+              <dd><a id="contact-phone" href="tel:+91 85410 31158">+91 85410 31158</a></dd>
+            </div>
+            <div>
+              <dt>Based In</dt>
+              <dd id="contact-location">Bhopal, India · </dd>
+            </div>
+            <div>
+              <dt>Availability</dt>
+              <dd><span class="status-dot" aria-hidden="true"></span> Open for bookings</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <label>
+            <span>Your Name</span>
+            <input type="text" name="name" placeholder="Arjun Sharma" required />
+          </label>
+          <label>
+            <span>Email Address</span>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span>Type of Shoot</span>
+            <select name="type">
+              <option value="Travel / Editorial">Travel / Editorial</option>
+              <option value="Wedding / Celebration">Wedding / Celebration</option>
+              <option value="Concert / Live Event">Concert / Live Event</option>
+              <option value="Portrait Session">Portrait Session</option>
+            </select>
+          </label>
+          <label>
+            <span>Project Note</span>
+            <textarea name="message" rows="3" placeholder="Tell me about the date, place, and vision..." required></textarea>
+          </label>
+          <button type="submit" class="submit-btn">Send Inquiry →</button>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Himanshu Raj Photography</span>
+    <span>Crafted with light, Three.js &amp; GSAP</span>
+  </footer>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full photo preview" hidden>
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close preview">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption>
+        <strong id="lightbox-title"></strong>
+        <span id="lightbox-meta"></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">›</button>
+  </div>
+
+  <!-- Three.js & GSAP via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
